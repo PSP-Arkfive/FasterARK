@@ -14,8 +14,7 @@
 
 unsigned char buf[BUF_SIZE];
 
-extern int working ;
-extern char* curtext;
+
 extern KernelFunctions k_tbl;
 SceModule* loadexec = NULL;
 char* eboot_path = NULL;
@@ -72,8 +71,6 @@ void extractFlash0Archive(char* archive, char* dest_path){
     static char filename[ARK_PATH_SIZE];
     strcpy(filepath, dest_path);
 
-    curtext = "Extracting FLASH0.ARK";
-
     if (strncmp(dest_path, "flash", 4) == 0) open_flash();
     
     int fdr = k_tbl.KernelIOOpen(archive, PSP_O_RDONLY, 0777);
@@ -97,10 +94,8 @@ void extractFlash0Archive(char* archive, char* dest_path){
             }
             else{
                 strcat(filepath, (filename[0]=='/')?filename+1:filename);
-                curtext = filepath;
                 int fdw = k_tbl.KernelIOOpen(filepath, PSP_O_WRONLY|PSP_O_CREAT|PSP_O_TRUNC, 0777);
                 if (fdw < 0){
-                    curtext = "ERROR: could not open file for writing";
                     k_tbl.KernelIOClose(fdr);
                     while(1){};
                     return;
@@ -115,11 +110,6 @@ void extractFlash0Archive(char* archive, char* dest_path){
         }
         k_tbl.KernelIOClose(fdr);
     }
-    else{
-        curtext = "Nothing to be done";
-    }
-
-    curtext = "Finished!";
 }
 
 void copyLibraryFiles(){
@@ -134,17 +124,13 @@ void copyLibraryFiles(){
 
 
     strcpy(filename, "usbdevice.prx");
-    if (CopyFile(path, USBDEV_PRX_FLASH) < 0
-            && CopyFile("ms0:/PSP/LIBS/usbdevice.prx", USBDEV_PRX_FLASH) < 0){
-        curtext = "ERROR copying usbdevice.prx";
-        k_tbl.KernelDelayThread(4*1000*1000);
+    if (CopyFile(path, USBDEV_PRX_FLASH) < 0){
+        CopyFile("ms0:/PSP/LIBS/usbdevice.prx", USBDEV_PRX_FLASH);
     }
 
     strcpy(filename, "idsregeneration.prx");
-    if (CopyFile(path, IDSREG_PRX_FLASH) < 0
-            && CopyFile("ms0:/PSP/LIBS/idsregeneration.prx", IDSREG_PRX_FLASH) < 0){
-        curtext = "ERROR copying idsregeneration.prx";
-        k_tbl.KernelDelayThread(4*1000*1000);
+    if (CopyFile(path, IDSREG_PRX_FLASH) < 0){
+        CopyFile("ms0:/PSP/LIBS/idsregeneration.prx", IDSREG_PRX_FLASH);
     }
 }
 
@@ -212,10 +198,6 @@ int kthread(SceSize args, void *argp){
         }
     }
 
-    curtext = "Finished!";
-
-    working = 0;
-
     return 0;
 }
 
@@ -230,18 +212,12 @@ void doKernelThread(){
 
 void kmain(){
     int k1 = pspSdkSetK1(0);
-    curtext = "Got Kernel Access!";
     pspXploitScanKernelFunctions(&k_tbl);
     pspXploitRepairKernel();
 
     u32 (*getDevkitVersion)() = (void*)pspXploitFindFunction("sceSystemMemoryManager", "SysMemUserForUser", 0x3FC9AE6A);
-    if (getDevkitVersion() < FW_660){
-        curtext = "ERROR: requires Firmware 6.60 or 6.61";
-        k_tbl.KernelDelayThread(5000*1000);
-    }
-    else {
+    if (getDevkitVersion() >= FW_660){
         doKernelThread();
-        curtext = "All Done!";
     }
     pspSdkSetK1(k1);
 }
