@@ -13,7 +13,7 @@ ARK5_ARCHIVE = $(ARK5_TMP)/ARK-5.zip
 FLASH0_ARK_URL = https://github.com/PSP-Arkfive/ARK-5/releases/download/latest/ARK-5.zip
 TIMEMACHINE_ARCHIVE = $(ARK5_TMP)/TimeMachine.zip
 TIMEMACHINE_URL = https://github.com/PSP-Arkfive/TimeMachine/releases/download/latest/TM.zip
-TIMEMACHINE_DIR = $(ARK5_TMP)/PSP/GAME/TimeMachine
+TIMEMACHINE_DIR = $(ARK5_TMP)/TimeMachine
 TIMEMACHINE_150_DIR = $(ARK5_TMP)/TM/DCARK/150
 CUSTOMIPL_DIR = $(ARK5_TMP)/CustomIPL
 CUSTOMIPL_ARCHIVE = $(ARK5_TMP)/CustomIPL.zip
@@ -40,7 +40,7 @@ $(FLASH0_ARK):
 timemachine_latest:
 	mkdir -p $(ARK5_TMP)
 	curl --fail --location --silent --show-error "$(TIMEMACHINE_URL)" -o "$(TIMEMACHINE_ARCHIVE)"
-	unzip -o "$(TIMEMACHINE_ARCHIVE)" "PSP/GAME/TimeMachine/*" "TM/tmctrl.prx" "TM/DCARK/reboot.prx" "TM/DCARK/tmhlpr.prx" "TM/DCARK/150/*" -d "$(ARK5_TMP)"
+	unzip -o "$(TIMEMACHINE_ARCHIVE)" "TimeMachine/*" "TM/tmctrl.prx" "TM/DCARK/reboot.prx" "TM/DCARK/tmhlpr.prx" "TM/DCARK/150/*" -d "$(ARK5_TMP)"
 
 customipl_latest:
 	mkdir -p $(ARK5_TMP)
