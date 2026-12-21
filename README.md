@@ -6,7 +6,7 @@ The `Full` variant (`FasterARK_psp_full.zip`) contains the following extras:
 - `VSH Menu`: a hub for the XMB.
 - `Translations`: for both `XMB` and `CL`.
 - `LEDA Plugin`: allows running `1.50 homebrew` on any firmware and psp or vita model.
-- `Time Machine`: installs 1.50 ARK on PSP-1000 and other supported firmware on Memory Stick (installation and usage: https://github.com/PSP-Arkfive/TimeMachine).
+- `Time Machine`: installs a wide range of supported custom firmware on Memory Stick (installation and usage: https://github.com/PSP-Arkfive/TimeMachine).
 
 
 
